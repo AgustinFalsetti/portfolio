@@ -450,7 +450,7 @@ export const Contact: React.FC = () => {
         </a>
 
         <a
-          href="https://linkedin.com/in/agustinfalsetti"
+          href="https://www.linkedin.com/in/agustin-falsetti-7006302b6/"
           target="_blank"
           rel="noopener noreferrer"
           className="p-6 rounded-2xl bg-white dark:bg-[#161324] border border-violet-100 dark:border-violet-900/60 shadow-xs hover:shadow-md hover:border-violet-300 dark:hover:border-violet-700 transition-all group flex flex-col justify-between space-y-4"

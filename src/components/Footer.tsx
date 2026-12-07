@@ -89,7 +89,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://linkedin.com/in/agustinfalsetti"
+                  href="https://www.linkedin.com/in/agustin-falsetti-7006302b6/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
