@@ -91,8 +91,8 @@ export const Hero: React.FC = () => {
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <a
-                href="/cv-agustin-falsetti.pdf"
-                download="CV-Agustin-Falsetti.pdf"
+                href="/CV-Agustin-Falsetti-2026.pdf"
+                download="CV-Agustin-Falsetti-2026.pdf"
                 className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl text-base font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-[#181528] hover:bg-violet-50 dark:hover:bg-violet-950/50 border border-violet-200 dark:border-violet-800/80 active:scale-98 shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               >
                 <Download className="w-4 h-4 text-violet-600 dark:text-violet-400" aria-hidden="true" />

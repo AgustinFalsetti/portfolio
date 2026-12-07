@@ -33,8 +33,8 @@ export const About: React.FC = () => {
             <span>Imprimir</span>
           </button>
           <a
-            href="/cv-agustin-falsetti.pdf"
-            download="CV-Agustin-Falsetti.pdf"
+            href="/CV-Agustin-Falsetti-2026.pdf"
+            download="CV-Agustin-Falsetti-2026.pdf"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 shadow-md shadow-violet-500/20 transition-all cursor-pointer"
           >
             <Download className="w-4 h-4" />

@@ -101,8 +101,8 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/cv-agustin-falsetti.pdf"
-                  download="CV-Agustin-Falsetti.pdf"
+                  href="/CV-Agustin-Falsetti-2026.pdf"
+                  download="CV-Agustin-Falsetti-2026.pdf"
                   className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
                 >
                   <FileText className="w-4 h-4 text-violet-500" aria-hidden="true" />

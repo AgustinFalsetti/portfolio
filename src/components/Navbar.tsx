@@ -84,8 +84,8 @@ export const Navbar: React.FC = () => {
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
             <a
-              href="/cv-agustin-falsetti.pdf"
-              download="CV-Agustin-Falsetti.pdf"
+              href="/CV-Agustin-Falsetti-2026.pdf"
+              download="CV-Agustin-Falsetti-2026.pdf"
               className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-white bg-violet-600 hover:bg-violet-700 active:scale-95 shadow-md shadow-violet-500/25 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
@@ -141,8 +141,8 @@ export const Navbar: React.FC = () => {
           })}
           <div className="pt-2">
             <a
-              href="/cv-agustin-falsetti.pdf"
-              download="CV-Agustin-Falsetti.pdf"
+              href="/CV-Agustin-Falsetti-2026.pdf"
+              download="CV-Agustin-Falsetti-2026.pdf"
               className="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-violet-600 hover:bg-violet-700"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
