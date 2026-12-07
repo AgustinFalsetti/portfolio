@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import {
   Copy,
   Check,
@@ -45,6 +46,10 @@ export const Contact: React.FC = () => {
 
   const email = 'agustin.fer.falsetti96@gmail.com';
   const phone = '(+54) 11 5860-9004';
+
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(email);
@@ -97,30 +102,34 @@ export const Contact: React.FC = () => {
       return;
     }
 
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus('error');
+      setErrorDetail(
+        'El servicio de envío automático todavía está terminando de configurarse en Vercel. Tus datos siguen guardados acá abajo para que puedas enviarme el mensaje directo desde tu correo.'
+      );
+      return;
+    }
+
     setStatus('submitting');
     setErrorDetail('');
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          _subject: form.subject.trim()
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: form.name.trim(),
+          from_email: form.email.trim(),
+          reply_to: form.email.trim(),
+          subject: form.subject.trim()
             ? `[Portfolio] ${form.subject.trim()}`
             : `[Portfolio] Nuevo mensaje de ${form.name.trim()}`,
           message: form.message.trim(),
-          _template: 'table',
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('El servicio de envío devolvió un error temporal.');
-      }
+          to_name: 'Agustín Falsetti',
+          to_email: email,
+        },
+        { publicKey }
+      );
 
       setStatus('success');
       setForm({ name: '', email: '', subject: '', message: '', honey: '' });
@@ -162,11 +171,11 @@ export const Contact: React.FC = () => {
           Hablemos sobre proyectos y tecnología
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Estoy disponible para oportunidades laborales, proyectos de IoT, sistemas embebidos y desarrollo web full-stack. Podés escribirme desde esta bandeja y tu mensaje llega directo a mi correo.
+          Estoy disponible para oportunidades laborales, proyectos de IoT, sistemas embebidos y desarrollo web full-stack. Podés escribirme desde este formulario y tu mensaje llega directo a mi correo mediante EmailJS.
         </p>
       </div>
 
-      {/* Bandeja de Mensajes (Formulario accesible — Guía UX Sección 11) */}
+      {/* Formulario de contacto con EmailJS */}
       <section
         aria-labelledby="inbox-heading"
         className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#161324] border border-violet-200/70 dark:border-violet-900/60 shadow-sm space-y-6"
@@ -195,7 +204,7 @@ export const Contact: React.FC = () => {
                 ¡Mensaje enviado con éxito!
               </h3>
               <p className="text-xs text-emerald-800 dark:text-emerald-300 max-w-md mx-auto leading-relaxed">
-                Gracias por escribirme. Recibí tu consulta en mi bandeja de entrada y te voy a responder a la brevedad.
+                Gracias por escribirme. Recibí tu consulta en mi correo y te voy a responder a la brevedad.
               </p>
             </div>
             <button
