@@ -13,7 +13,7 @@ export interface ExperienceItem {
   organization: string;
   period: string;
   location: string;
-  type: 'Proyecto' | 'Académico' | 'Comunitario';
+  type: 'Proyecto' | 'Académico' | 'Laboral';
   description: string;
   achievements: string[];
   techStack: string[];
@@ -23,28 +23,29 @@ export const educationList: EducationItem[] = [
   {
     institution: 'I.S.F.T. N° 176 - Morón',
     title: 'Tecnicatura Superior en Internet de las Cosas y Sistemas Embebidos',
-    period: '2023 - 2026 (En curso - 3er año)',
-    location: 'Morón, Provincia de Buenos Aires, Argentina',
-    status: 'Último año (Práctica Profesionalizante IV)',
-    description: 'Formación técnico-profesional superior en adquisición de señales analógicas y digitales, diseño de circuitos electrónicos impresos (PCBs), arquitectura de microcontroladores (ESP32, Arduino, ARM), redes y protocolos IoT (ESP-NOW, MQTT, Wi-Fi, BLE, LoRa), y desarrollo de software para la captura, procesamiento y visualización de datos en la nube.',
+    period: 'Marzo 2024 – Diciembre 2026',
+    location: 'Belgrano 357, Morón, Provincia de Buenos Aires',
+    status: 'Graduado — Carrera finalizada',
+    description:
+      'Formación técnico-profesional superior completa en adquisición de señales analógicas y digitales, diseño de circuitos impresos (PCBs), programación de microcontroladores (ESP32, Arduino), redes y protocolos IoT (ESP-NOW, MQTT, Wi-Fi, BLE), seguridad para IoT, administración de bases de datos, desarrollo de sistemas de IA y Prácticas Profesionalizantes I–IV.',
     competencies: [
-      'Programación en C/C++ para sistemas embebidos y microcontroladores.',
-      'Diseño asistido por computadora (CAD) de circuitos impresos y manufactura 3D.',
-      'Desarrollo de arquitecturas IoT distribuidas con seguridad TLS y brokers MQTT.',
-      'Metodología de proyectos de ingeniería, carpetas de campo e informes técnicos.'
+      'Programación IoT y C/C++ para sistemas embebidos y microcontroladores.',
+      'Diseño de circuitos impresos (PCB), manufactura aditiva 3D y electrónica aplicada.',
+      'Seguridad para IoT, redes, protocolos e interfaces con cifrado TLS.',
+      'Administración de bases de datos, desarrollo de sistemas de IA e inglés técnico.'
     ]
   },
   {
-    institution: 'Formación Continua & Certificaciones en IoT y Software',
-    title: 'Cursos de Especialización en IoT, Microcontroladores y Desarrollo Web',
-    period: '2024 - 2026',
-    location: 'Remoto / Buenos Aires',
+    institution: 'Instituto Nuestra Señora del Buen Viaje',
+    title: 'Secundario con Orientación en Economía y Administración',
+    period: 'Marzo 2009 – Noviembre 2015',
+    location: 'Belgrano 357, Morón, Provincia de Buenos Aires',
     status: 'Completado',
-    description: 'Especialización continua en desarrollo web moderno (React, FastAPI, TypeScript), bases de datos relacionales avanzadas (PostgreSQL y SQL Server) y aplicación de herramientas de Inteligencia Artificial para aceleración de flujos de desarrollo.',
+    description:
+      'Formación secundaria orientada a gestión administrativa, organización empresarial y bases contables.',
     competencies: [
-      'Full-Stack Web: React, TypeScript, Vite, Tailwind CSS.',
-      'Backend moderno con Python, FastAPI y SQLAlchemy.',
-      'Administración de servidores de bases de datos relacionales.'
+      'Gestión administrativa y financiera básica.',
+      'Comunicación, trabajo en equipo y organización de recursos.'
     ]
   }
 ];
@@ -53,42 +54,86 @@ export const experienceList: ExperienceItem[] = [
   {
     role: 'Co-desarrollador de Hardware y Firmware',
     organization: 'Proyecto MIMIC MANUS (Glove Hand IoT)',
-    period: 'Abril 2025 - Noviembre 2026',
+    period: 'Abril 2025 – Noviembre 2026',
     location: 'I.S.F.T. N° 176 - Morón',
     type: 'Proyecto',
-    description: 'Lideré el diseño e implementación del firmware de baja latencia en ESP32 para teleoperación háptica mediante protocolo ESP-NOW y pasarela MQTT. Diseñé las placas PCB de distribución de potencia y guante transmisor.',
+    description:
+      'Lideré el diseño e implementación del firmware de baja latencia en ESP32 para teleoperación háptica mediante protocolo ESP-NOW y pasarela MQTT. Diseñé las placas PCB de distribución de potencia y el módulo transmisor del guante.',
     achievements: [
-      'Desarrollo de un enlace de comunicación con latencia imperceptible (<10ms) entre guante y mano.',
-      'Resolución de problemas críticos de hardware (abastecimiento de corriente de servos y colisión ADC2 con Wi-Fi).',
-      'Puesta en producción de dashboard web en Netlify accesible desde dispositivos móviles.'
+      'Enlace de comunicación con latencia imperceptible (<10 ms) entre guante y mano robótica.',
+      'Resolución de fallas críticas de hardware (picos de corriente de servos y conflicto ADC2 con Wi-Fi).',
+      'Despliegue de dashboard web en Netlify accesible desde dispositivos móviles.'
     ],
     techStack: ['ESP32', 'ESP-NOW', 'MQTT TLS', 'C++', 'Proteus PCB', 'PLA 3D', 'Netlify']
   },
   {
     role: 'Desarrollador Full-Stack',
     organization: 'Plataforma Cívica Morón Responde',
-    period: 'Septiembre 2026 - Octubre 2026',
+    period: 'Septiembre 2026 – Octubre 2026',
     location: 'Municipio de Morón',
     type: 'Proyecto',
-    description: 'Diseñé y construí de punta a punta una plataforma cívica municipal para el reporte y seguimiento de incidencias urbanas con mapa interactivo y geocercado estricto.',
+    description:
+      'Diseñé y construí de punta a punta una plataforma cívica municipal para el reporte y seguimiento de incidencias urbanas con mapa interactivo y geocercado territorial estricto.',
     achievements: [
-      'Implementación de API REST con FastAPI, SQLAlchemy y autenticación JWT con cobertura de pruebas 100%.',
-      'Desarrollo de frontend responsive en React 18 con sistema de diseño municipal y Leaflet.',
-      'Migración sin fricción de la base de datos a PostgreSQL en Neon Cloud y despliegue en Vercel.'
+      'API REST con FastAPI, SQLAlchemy y autenticación JWT con 6/6 pruebas Pytest aprobadas.',
+      'Frontend responsive en React 18 con sistema de diseño municipal y Leaflet.',
+      'Migración de base de datos a PostgreSQL en Neon Cloud y despliegue continuo en Vercel.'
     ],
     techStack: ['React', 'FastAPI', 'PostgreSQL Neon', 'Tailwind CSS', 'Leaflet', 'Vercel']
   },
   {
-    role: 'Diseñador Frontend & Maquetador',
-    organization: 'Portal Web I.S.F.T. N° 176',
-    period: 'Octubre 2026',
-    location: 'Morón',
-    type: 'Académico',
-    description: 'Modernización del portal institucional del instituto a partir de tokens de diseño accesibles (DESIGN.md) y componentes reutilizables en React.',
+    role: 'Emprendedor y Gestión Integral',
+    organization: 'Augustus (Emprendimiento Gastronómico)',
+    period: 'Marzo 2025 – Actualidad',
+    location: 'Morón, Buenos Aires',
+    type: 'Laboral',
+    description:
+      'Dirección integral de microemprendimiento gastronómico propio, abarcando planificación, producción, administración y relación directa con clientes.',
     achievements: [
-      'Estructura modular con alta fidelidad a las pautas de accesibilidad WCAG 2.1 AA.',
-      'Organización de la información académica para facilitar la inscripción a carreras.'
+      'Gestión autónoma de punta a punta: compras, costos, producción y entregas.',
+      'Adaptación ágil a la demanda y fidelización de clientes locales.'
     ],
-    techStack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS']
+    techStack: ['Gestión de negocio', 'Administración', 'Atención al cliente']
+  },
+  {
+    role: 'Empleado de Depósito y Redes',
+    organization: 'Ferretería Azabache',
+    period: 'Abril 2024 – Febrero 2025',
+    location: 'Av. Vergara 1519, Villa Tesei',
+    type: 'Laboral',
+    description:
+      'Responsable del control permanente de inventario en depósito y de la creación de contenido digital para redes sociales del comercio.',
+    achievements: [
+      'Ordenamiento y seguimiento continuo de stock de mercadería.',
+      'Producción de contenido para canales digitales y redes sociales.'
+    ],
+    techStack: ['Control de stock', 'Redes sociales', 'Organización']
+  },
+  {
+    role: 'Empleado de Atención al Cliente',
+    organization: 'BOTON LAN',
+    period: 'Febrero 2016 – Julio 2023',
+    location: '25 de Mayo 313, Morón',
+    type: 'Laboral',
+    description:
+      'Más de 7 años de experiencia en atención personalizada al público, gestión de caja, control de stock y reposición de mercadería.',
+    achievements: [
+      'Atención personalizada y resolución efectiva de consultas de clientes.',
+      'Responsabilidad sostenida sobre arqueo de caja e inventario.'
+    ],
+    techStack: ['Atención al cliente', 'Control de caja', 'Inventario']
+  },
+  {
+    role: 'Asistente en Colonia de Vacaciones',
+    organization: 'Club Deportivo Morón',
+    period: 'Diciembre 2013 – Marzo 2014',
+    location: 'Castelar, Buenos Aires',
+    type: 'Laboral',
+    description:
+      'Asistencia en coordinación de actividades recreativas, organización de materiales de trabajo y cuidado infantil.',
+    achievements: [
+      'Trabajo colaborativo en equipo y organización logística diaria.'
+    ],
+    techStack: ['Trabajo en equipo', 'Organización']
   }
 ];

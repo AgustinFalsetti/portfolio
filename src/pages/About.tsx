@@ -50,7 +50,7 @@ export const About: React.FC = () => {
         </h2>
         <div className="prose dark:prose-invert text-slate-600 dark:text-slate-300 text-sm leading-relaxed space-y-3">
           <p>
-            Mi nombre es <strong>Agustín Fernando Falsetti</strong>, estudiante avanzado de 3er año en la <strong>Tecnicatura Superior en Internet de las Cosas y Sistemas Embebidos</strong> en el <strong>I.S.F.T. N° 176 de Morón</strong>.
+            Mi nombre es <strong>Agustín Fernando Falsetti</strong>, <strong>Técnico Superior en Internet de las Cosas y Sistemas Embebidos</strong> graduado en el <strong>I.S.F.T. N° 176 de Morón</strong>.
           </p>
           <p>
             Mi pasión radica en la convergencia entre el mundo físico y las aplicaciones de software moderno. No concibo los sistemas embebidos aislados del usuario: creo firmemente en el poder de conectar sensores y actuadores a plataformas web escalables, intuitivas y accesibles.

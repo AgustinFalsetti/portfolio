@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
               <span>Agustín Fernando Falsetti</span>
             </div>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-[60ch] leading-relaxed">
-              Estudiante avanzado de la Tecnicatura Superior en Internet de las Cosas y Sistemas Embebidos (I.S.F.T. N° 176 - Morón) y desarrollador Full-Stack. Combino hardware físico (sensores, microcontroladores, PCBs) con plataformas web accesibles y centradas en las personas.
+              Técnico Superior en Internet de las Cosas y Sistemas Embebidos (graduado en el I.S.F.T. N° 176 - Morón) y desarrollador Full-Stack. Combino hardware físico (sensores, microcontroladores, PCBs) con plataformas web accesibles y centradas en las personas.
             </p>
             <div className="inline-flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
               <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
