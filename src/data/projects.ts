@@ -43,6 +43,11 @@ export interface ProjectData {
     learnings: string[];
     futureWork?: string[];
   };
+  uxConsiderations: {
+    domain: string;
+    principlesApplied: string[];
+    heuristicsHighlight: string;
+  };
 }
 
 export const projects: ProjectData[] = [
@@ -154,6 +159,15 @@ export const projects: ProjectData[] = [
         'Incorporación de sensores de presión piezoeléctricos (FSR) en las yemas y vibradores hápticos en el guante para feedback táctil.',
         'Rutina de autocalibración en el arranque para diferentes anatomías de mano.'
       ]
+    },
+    uxConsiderations: {
+      domain: 'UX para IoT y Sistemas Embebidos',
+      principlesApplied: [
+        'Modo resiliente sin red: el control local por ESP-NOW sigue funcionando aunque se pierda la conexión Wi-Fi con HiveMQ Cloud.',
+        'Feedback multimodal e inmediato (<10 ms): respuesta mecánica instantánea de los dedos, LEDs indicadores en PCB y estado de conexión visible en el panel web.',
+        'Ergonomía física: guante textil transpirable moteado (talle 9) con ruteo protegido en termocontraíble para uso prolongado sin fatiga.'
+      ],
+      heuristicsHighlight: 'Visibilidad del estado del sistema (#1) y prevención de errores de hardware (#5) mediante desacople eléctrico y canal Wi-Fi sincronizado.'
     }
   },
   {
@@ -246,6 +260,15 @@ export const projects: ProjectData[] = [
         'La gestión de bases de datos serverless (Neon) simplifica enormemente el despliegue frente a motores on-premise.',
         'El diseño enfocado en accesibilidad ciudadana exige interfaces limpias y búsquedas instantáneas sin fricciones de login.'
       ]
+    },
+    uxConsiderations: {
+      domain: 'UX en Gobierno y Servicios Cívicos (Ley 26.653)',
+      principlesApplied: [
+        'Valor antes del registro: cualquier vecino puede consultar el estado de su ticket (MOR-2025-XXXX) sin crear cuenta ni recordar contraseñas.',
+        'Prevención de errores (#5): validación geográfica Point-in-Polygon que impide cargar reclamos fuera del partido de Morón y orienta al vecino.',
+        'Lenguaje claro y accesibilidad WCAG AA: etiquetas familiares por categoría urbana, foco visible y CivicTimeline con estado pasado, presente y próximo paso.'
+      ],
+      heuristicsHighlight: 'Coincidencia con el mundo real (#2), prevención de errores (#5) y diseño inclusivo para usuarios con distinta alfabetización digital.'
     }
   },
   {
@@ -313,6 +336,15 @@ export const projects: ProjectData[] = [
       learnings: [
         'La estandarización en un archivo DESIGN.md evita inconsistencias de espaciado y estilos en el equipo.'
       ]
+    },
+    uxConsiderations: {
+      domain: 'UX en Educación (EdTech) y Arquitectura de Información',
+      principlesApplied: [
+        'Arquitectura ancha y orientada a tareas: carreras, requisitos de inscripción y planes de estudio accesibles en pocos clics.',
+        'Consistencia y estándares (#4): sistema de tokens documentado en DESIGN.md para mantener coherencia visual y contraste AA.',
+        'Enfoque mobile-first pensado para estudiantes que navegan desde el celular con conexiones limitadas.'
+      ],
+      heuristicsHighlight: 'Reconocimiento antes que recuerdo (#6) y diseño estético minimalista (#8) priorizando fechas clave de inscripción.'
     }
   },
   {
@@ -383,6 +415,15 @@ export const projects: ProjectData[] = [
       learnings: [
         'Comprender a fondo la arquitectura de servicios y protocolos de red de SQL Server es crucial para resolver problemas de conectividad con clientes modernos.'
       ]
+    },
+    uxConsiderations: {
+      domain: 'UX para Desarrolladores (DX) y Documentación Técnica',
+      principlesApplied: [
+        'Reducción de carga cognitiva extrínseca: pasos secuenciales reproducibles con comandos listos para copiar y validar.',
+        'Diagnóstico y recuperación de errores (#9): verificación inmediata de instancia con sqlcmd y solución explícita para bloqueos de Firewall en puerto 1433.',
+        'Ayuda orientada a tareas (#10): guía estructurada desde la instalación limpia hasta la conexión real desde Python con pyodbc.'
+      ],
+      heuristicsHighlight: 'Prevención de errores (#5) y ayuda/documentación concisa orientada a tareas (#10).'
     }
   }
 ];

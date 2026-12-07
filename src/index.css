@@ -8,20 +8,64 @@
 
   body {
     font-family: var(--font-sans);
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
+
+  /* WCAG 2.2: Foco visible y consistente en navegación por teclado */
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+  }
 }
 
-/* Custom animations & print styles */
+/* Skip link accesible para usuarios de teclado y lectores de pantalla */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: #6d28d9;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(109, 40, 217, 0.4);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Smooth scrolling respetando preferencia de movimiento reducido */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Estilos optimizados para impresión de CV (@media print) */
 @media print {
   body {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  .no-print, header, nav, footer, button, .theme-toggle {
+  .no-print, header, nav, footer, button, .theme-toggle, .skip-link {
     display: none !important;
   }
   .print-only {
@@ -33,9 +77,4 @@
   a {
     text-decoration: underline !important;
   }
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
 }

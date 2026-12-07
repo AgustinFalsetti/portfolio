@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Heart, FileText, ArrowUpRight } from 'lucide-react';
+import { Mail, Heart, FileText, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-violet-100 dark:border-violet-950 bg-white/60 dark:bg-[#0a0810] text-slate-600 dark:text-slate-400 py-12 transition-colors duration-200 no-print">
+    <footer className="border-t border-violet-100 dark:border-violet-950 bg-white/70 dark:bg-[#0a0810] text-slate-600 dark:text-slate-400 py-12 transition-colors duration-200 no-print">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Identity */}
@@ -16,12 +16,12 @@ export const Footer: React.FC = () => {
               </span>
               <span>Agustín Fernando Falsetti</span>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
-              Técnico Superior en Internet de las Cosas y Sistemas Embebidos (I.S.F.T. N° 176 - Morón) y Desarrollador Full-Stack. Pasión por unir el mundo físico (sensores, microcontroladores, PCBs) con plataformas web modernas y accesibles.
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-[60ch] leading-relaxed">
+              Estudiante avanzado de la Tecnicatura Superior en Internet de las Cosas y Sistemas Embebidos (I.S.F.T. N° 176 - Morón) y desarrollador Full-Stack. Combino hardware físico (sensores, microcontroladores, PCBs) con plataformas web accesibles y centradas en las personas.
             </p>
-            <div className="flex items-center gap-2 text-xs text-violet-600 dark:text-violet-400 font-medium">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              Disponible para proyectos, pasantías y desarrollo tecnológico
+            <div className="inline-flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Disponible para proyectos, pasantías y desarrollo tecnológico</span>
             </div>
           </div>
 
@@ -38,22 +38,22 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/sobre-mi" className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
-                  Sobre Mí & Trayectoria
+                  Sobre mí y currículum
                 </Link>
               </li>
               <li>
                 <Link to="/proyectos" className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
-                  Proyectos Documentados
+                  Proyectos documentados
                 </Link>
               </li>
               <li>
                 <Link to="/proceso" className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
-                  Metodología de Trabajo
+                  Metodología y UX
                 </Link>
               </li>
               <li>
                 <Link to="/contacto" className="hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
-                  Contacto Directo
+                  Contacto directo
                 </Link>
               </li>
             </ul>
@@ -70,9 +70,9 @@ export const Footer: React.FC = () => {
                   href="mailto:agustin.fer.falsetti96@gmail.com"
                   className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-violet-500" />
-                  <span>Email</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-60" />
+                  <Mail className="w-4 h-4 text-violet-500" aria-hidden="true" />
+                  <span>Enviar correo</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -83,8 +83,8 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
                 >
                   <GithubIcon className="w-4 h-4 text-violet-500" />
-                  <span>GitHub</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-60" />
+                  <span>Perfil de GitHub</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -95,8 +95,8 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
                 >
                   <LinkedinIcon className="w-4 h-4 text-violet-500" />
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-60" />
+                  <span>Perfil de LinkedIn</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -105,8 +105,8 @@ export const Footer: React.FC = () => {
                   download="CV-Agustin-Falsetti.pdf"
                   className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
                 >
-                  <FileText className="w-4 h-4 text-violet-500" />
-                  <span>Descargar CV</span>
+                  <FileText className="w-4 h-4 text-violet-500" aria-hidden="true" />
+                  <span>Descargar CV en PDF</span>
                 </a>
               </li>
             </ul>
@@ -115,9 +115,9 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar */}
         <div className="pt-6 border-t border-violet-100 dark:border-violet-950/70 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
-          <p>© {new Date().getFullYear()} Agustín Fernando Falsetti. Código abierto bajo licencia MIT.</p>
+          <p>© {new Date().getFullYear()} Agustín Fernando Falsetti. Diseñado con criterios WCAG 2.2 AA y sin patrones oscuros.</p>
           <p className="flex items-center gap-1">
-            Diseñado con <Heart className="w-3.5 h-3.5 text-violet-500 fill-violet-500 inline" /> en Morón, Buenos Aires
+            Hecho con <Heart className="w-3.5 h-3.5 text-violet-500 fill-violet-500 inline" aria-hidden="true" /> en Morón, Buenos Aires
           </p>
         </div>
       </div>

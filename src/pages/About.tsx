@@ -1,5 +1,6 @@
 import React from 'react';
 import { educationList, experienceList } from '../data/experience';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Download, Printer, GraduationCap, Briefcase, Calendar, CheckCircle } from 'lucide-react';
 
 export const About: React.FC = () => {
@@ -9,6 +10,7 @@ export const About: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+      <Breadcrumbs items={[{ label: 'Sobre mí' }]} />
       {/* Top Header / CV Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-violet-100 dark:border-violet-900/60">
         <div>
