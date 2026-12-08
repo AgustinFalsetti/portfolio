@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ReadingProgress } from './components/ReadingProgress';
+import { FestiveOverlay } from './components/FestiveOverlay';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Projects } from './pages/Projects';
@@ -37,6 +38,7 @@ export function App() {
             Saltar al contenido principal
           </a>
           <ReadingProgress />
+          <FestiveOverlay />
           <div className="flex flex-col min-h-screen bg-violet-50/40 dark:bg-[#0d0b14] text-slate-800 dark:text-slate-100 transition-colors duration-300">
             <Navbar />
             <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
