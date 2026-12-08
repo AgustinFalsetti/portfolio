@@ -1,26 +1,30 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Heart, FileText, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './SocialIcons';
+import { MessageSquare, Heart, FileText, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from './SocialIcons';
 
 export const Footer: React.FC = () => {
+  const whatsappUrl =
+    'https://wa.me/5491158609004?text=' +
+    encodeURIComponent('Hola Agustín, vi tu portfolio web y me gustaría ponerme en contacto.');
+
   return (
-    <footer className="border-t border-violet-100 dark:border-violet-950 bg-white/70 dark:bg-[#0a0810] text-slate-600 dark:text-slate-400 py-12 transition-colors duration-200 no-print">
+    <footer className="w-full max-w-full overflow-x-clip border-t border-violet-100 dark:border-violet-950 bg-white/70 dark:bg-[#0a0810] text-slate-600 dark:text-slate-400 py-12 transition-colors duration-200 no-print">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Identity */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="md:col-span-2 space-y-3 min-w-0">
             <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-lg">
-              <span className="w-7 h-7 rounded-lg bg-violet-600 flex items-center justify-center text-white text-xs font-bold">
+              <span className="w-7 h-7 shrink-0 rounded-lg bg-violet-600 flex items-center justify-center text-white text-xs font-bold">
                 AF
               </span>
-              <span>Agustín Fernando Falsetti</span>
+              <span className="break-words">Agustín Fernando Falsetti</span>
             </div>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-[60ch] leading-relaxed">
               Técnico Superior en Internet de las Cosas y Sistemas Embebidos (graduado en el I.S.F.T. N° 176 - Morón) y desarrollador Full-Stack. Combino hardware físico (sensores, microcontroladores, PCBs) con plataformas web accesibles y centradas en las personas.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <div className="flex items-start gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>Disponible para proyectos, pasantías y desarrollo tecnológico</span>
             </div>
           </div>
@@ -59,19 +63,30 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Contact & Socials */}
+          {/* Contact & Socials (sin mailto redundante: lleva al formulario de contacto o WhatsApp) */}
           <div>
             <h4 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-3">
               Conexión
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <a
-                  href="mailto:agustin.fer.falsetti96@gmail.com"
+                <Link
+                  to="/contacto"
                   className="inline-flex items-center gap-1.5 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-violet-500" aria-hidden="true" />
-                  <span>Enviar correo</span>
+                  <MessageSquare className="w-4 h-4 text-violet-500" aria-hidden="true" />
+                  <span>Contacto</span>
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                  <span>WhatsApp</span>
                   <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
                 </a>
               </li>
@@ -114,9 +129,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-violet-100 dark:border-violet-950/70 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <div className="pt-6 border-t border-violet-100 dark:border-violet-950/70 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Agustín Fernando Falsetti. Diseñado con criterios WCAG 2.2 AA y sin patrones oscuros.</p>
-          <p className="flex items-center gap-1">
+          <p className="flex items-center gap-1 shrink-0">
             Hecho con <Heart className="w-3.5 h-3.5 text-violet-500 fill-violet-500 inline" aria-hidden="true" /> en Morón, Buenos Aires
           </p>
         </div>

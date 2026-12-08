@@ -10,6 +10,7 @@
   body {
     font-family: var(--font-sans);
     line-height: 1.6;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -46,51 +47,7 @@
 /* Smooth scrolling respetando preferencia de movimiento reducido */
 html {
   scroll-behavior: smooth;
-}
-
-/* Cosméticos festivos livianos (se detienen automáticamente en prefers-reduced-motion) */
-@keyframes festive-fall {
-  0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(18px, 50vh, 0) rotate(180deg);
-  }
-  100% {
-    transform: translate3d(-12px, 110vh, 0) rotate(360deg);
-  }
-}
-
-@keyframes festive-twinkle {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(0.92);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.12);
-  }
-}
-
-.festive-particle {
-  animation-name: festive-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-.festive-bulb {
-  animation: festive-twinkle 2.8s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .festive-particle {
-    display: none !important;
-  }
-  .festive-bulb {
-    animation: none !important;
-    opacity: 0.65 !important;
-  }
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {

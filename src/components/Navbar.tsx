@@ -39,22 +39,22 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-[#0d0b14]/90 border-b border-violet-100 dark:border-violet-950/80 transition-colors duration-200 no-print">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between gap-2 h-16">
           {/* Logo / Brand */}
           <Link
             to="/"
             aria-label="Agustín Falsetti — Ir al inicio"
-            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-lg p-1 min-h-[44px]"
+            className="flex items-center gap-2.5 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-lg p-1 min-h-[44px]"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 to-purple-500 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-violet-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-tr from-violet-600 to-purple-500 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-md shadow-violet-500/20 group-hover:scale-105 transition-transform">
               AF
             </div>
-            <div>
-              <div className="font-bold text-slate-900 dark:text-white text-base leading-tight group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+            <div className="min-w-0">
+              <div className="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-tight truncate group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
                 Agustín Falsetti
               </div>
-              <div className="text-xs text-violet-700 dark:text-violet-300 font-medium flex items-center gap-1">
-                <Cpu className="w-3 h-3" aria-hidden="true" /> IoT &amp; Software
+              <div className="text-[11px] sm:text-xs text-violet-700 dark:text-violet-300 font-medium flex items-center gap-1 truncate">
+                <Cpu className="w-3 h-3 shrink-0" aria-hidden="true" /> <span className="truncate">IoT &amp; Software</span>
               </div>
             </div>
           </Link>
@@ -94,7 +94,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <ThemeToggle />
             <button
               type="button"

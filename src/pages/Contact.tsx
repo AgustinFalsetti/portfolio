@@ -1,19 +1,15 @@
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import {
-  Copy,
-  Check,
   MapPin,
   Send,
   Sparkles,
   MessageSquare,
   CheckCircle2,
   AlertCircle,
-  Loader2,
-  Phone,
-  Mail
+  Loader2
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '../components/SocialIcons';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import confetti from 'canvas-confetti';
 
@@ -32,7 +28,6 @@ interface FormErrors {
 }
 
 export const Contact: React.FC = () => {
-  const [copied, setCopied] = useState(false);
   const [form, setForm] = useState<FormState>({
     name: '',
     email: '',
@@ -45,27 +40,14 @@ export const Contact: React.FC = () => {
   const [errorDetail, setErrorDetail] = useState<string>('');
 
   const email = 'agustin.fer.falsetti96@gmail.com';
-  const phone = '(+54) 11 5860-9004';
+  const phoneDisplay = '(+54) 11 5860-9004';
+  const whatsappUrl =
+    'https://wa.me/5491158609004?text=' +
+    encodeURIComponent('Hola Agustín, vi tu portfolio web y me gustaría ponerme en contacto.');
 
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
-
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(email);
-    setCopied(true);
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!prefersReducedMotion) {
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { y: 0.7 },
-        colors: ['#8b5cf6', '#c4b5fd', '#10b981'],
-      });
-    }
-    setTimeout(() => setCopied(false), 3500);
-  };
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -94,7 +76,7 @@ export const Contact: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.honey) return; // Protección anti-spam silenciosa
+    if (form.honey) return;
 
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -105,7 +87,7 @@ export const Contact: React.FC = () => {
     if (!serviceId || !templateId || !publicKey) {
       setStatus('error');
       setErrorDetail(
-        'El servicio de envío automático todavía está terminando de configurarse en Vercel. Tus datos siguen guardados acá abajo para que puedas enviarme el mensaje directo desde tu correo.'
+        'El servicio de envío automático no está disponible en este entorno. Podés escribirme directo por WhatsApp acá abajo.'
       );
       return;
     }
@@ -146,19 +128,13 @@ export const Contact: React.FC = () => {
     } catch {
       setStatus('error');
       setErrorDetail(
-        'No pudimos enviar el mensaje automáticamente en este momento. Tus datos siguen guardados acá abajo para que puedas enviarlo con tu app de correo.'
+        'No pudimos enviar el mensaje automáticamente en este momento. Intentá de nuevo o escribime directo por WhatsApp.'
       );
     }
   };
 
-  const fallbackMailtoHref = `mailto:${email}?subject=${encodeURIComponent(
-    form.subject.trim() || `Mensaje de ${form.name.trim() || 'contacto'}`
-  )}&body=${encodeURIComponent(
-    `Hola Agustín,\n\n${form.message.trim()}\n\nSaludos,\n${form.name.trim()} (${form.email.trim()})`
-  )}`;
-
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
       <Breadcrumbs items={[{ label: 'Contacto' }]} />
 
       {/* Header */}
@@ -171,22 +147,22 @@ export const Contact: React.FC = () => {
           Hablemos sobre proyectos y tecnología
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Estoy disponible para oportunidades laborales, proyectos de IoT, sistemas embebidos y desarrollo web full-stack. Podés escribirme desde este formulario y tu mensaje llega directo a mi correo mediante EmailJS.
+          Estoy disponible para oportunidades laborales, proyectos de IoT, sistemas embebidos y desarrollo web full-stack. Escribime desde el formulario o directo por WhatsApp.
         </p>
       </div>
 
       {/* Formulario de contacto con EmailJS */}
       <section
         aria-labelledby="inbox-heading"
-        className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#161324] border border-violet-200/70 dark:border-violet-900/60 shadow-sm space-y-6"
+        className="p-5 sm:p-8 rounded-3xl bg-white dark:bg-[#161324] border border-violet-200/70 dark:border-violet-900/60 shadow-sm space-y-6"
       >
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-violet-700 dark:text-violet-300 font-bold text-lg">
-            <MessageSquare className="w-5 h-5" aria-hidden="true" />
-            <h2 id="inbox-heading">Enviar mensaje directo a mi correo</h2>
+            <MessageSquare className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <h2 id="inbox-heading">Enviar mensaje por correo</h2>
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Los campos marcados con <span className="text-violet-600 font-bold">*</span> son obligatorios. Tu mensaje se envía directamente a <span className="font-mono">{email}</span>.
+            Los campos marcados con <span className="text-violet-600 font-bold">*</span> son obligatorios. Tu consulta llega directo a mi casilla.
           </p>
         </div>
 
@@ -217,7 +193,6 @@ export const Contact: React.FC = () => {
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-5 max-w-2xl">
-            {/* Campo honeypot oculto contra bots */}
             <input
               type="text"
               name="honey"
@@ -347,93 +322,72 @@ export const Contact: React.FC = () => {
               )}
             </div>
 
-            {/* Error state con respaldo mailto sin borrar datos */}
             {status === 'error' && (
               <div
                 role="alert"
-                className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-xs text-amber-900 dark:text-amber-200 space-y-2.5"
+                className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2"
               >
-                <div className="flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" aria-hidden="true" />
-                  <p>{errorDetail}</p>
-                </div>
-                <a
-                  href={fallbackMailtoHref}
-                  className="inline-flex items-center gap-1.5 font-semibold text-violet-700 dark:text-violet-300 underline"
-                >
-                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Abrir este mismo mensaje en mi app de correo</span>
-                </a>
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" aria-hidden="true" />
+                <p>{errorDetail}</p>
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={status === 'submitting'}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-xl text-sm font-semibold text-white bg-violet-600 hover:bg-violet-700 disabled:opacity-60 disabled:cursor-not-allowed shadow-md shadow-violet-500/25 transition-all active:scale-98 cursor-pointer"
-            >
-              {status === 'submitting' ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  <span>Enviando mensaje...</span>
-                </>
-              ) : (
-                <>
-                  <Send className="w-4 h-4" aria-hidden="true" />
-                  <span>Enviar mensaje</span>
-                </>
-              )}
-            </button>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="submit"
+                disabled={status === 'submitting'}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-xl text-sm font-semibold text-white bg-violet-600 hover:bg-violet-700 disabled:opacity-60 disabled:cursor-not-allowed shadow-md shadow-violet-500/25 transition-all active:scale-98 cursor-pointer"
+              >
+                {status === 'submitting' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <span>Enviando mensaje...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                    <span>Enviar mensaje</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-xl text-sm font-semibold text-white bg-[#25D366] hover:bg-[#1ebe5d] shadow-md shadow-emerald-500/25 transition-all active:scale-98"
+              >
+                <WhatsAppIcon className="w-5 h-5" />
+                <span>Enviar WhatsApp</span>
+              </a>
+            </div>
           </form>
         )}
       </section>
 
-      {/* Direct Email Card */}
-      <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 text-white shadow-xl shadow-violet-500/20 text-center space-y-6 relative overflow-hidden">
-        <div className="space-y-2">
-          <p className="text-xs uppercase font-bold tracking-widest text-violet-100">
-            También podés escribirme o llamarme directamente
+      {/* Tarjeta destacada de WhatsApp directo */}
+      <div className="p-6 sm:p-8 rounded-3xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="space-y-1 text-center sm:text-left">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            Respuesta rápida por WhatsApp
           </p>
-          <div className="text-xl sm:text-2xl font-extrabold font-mono tracking-tight break-all">
-            {email}
-          </div>
-          <div className="text-sm text-violet-100 font-medium inline-flex items-center gap-1.5">
-            <Phone className="w-4 h-4" aria-hidden="true" />
-            <span>{phone}</span>
-          </div>
+          <p className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            {phoneDisplay}
+          </p>
+          <p className="text-xs text-slate-600 dark:text-slate-400">
+            Al tocar el botón se abre WhatsApp directamente con mi número.
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <a
-            href={`mailto:${email}?subject=Contacto%20desde%20Portfolio%20Web`}
-            className="inline-flex items-center gap-2 px-6 py-3 min-h-[48px] rounded-xl bg-white text-violet-900 font-bold text-sm hover:bg-violet-50 shadow-md transition-all active:scale-95"
-          >
-            <Send className="w-4 h-4" aria-hidden="true" />
-            <span>Abrir app de correo</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={copyToClipboard}
-            className="inline-flex items-center gap-2 px-6 py-3 min-h-[48px] rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-bold text-sm border border-white/25 transition-all active:scale-95 cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-200" aria-hidden="true" />
-                <span className="text-emerald-100 font-semibold">Correo copiado</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" aria-hidden="true" />
-                <span>Copiar correo</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        <p role="status" aria-live="polite" className="sr-only">
-          {copied ? 'Dirección de correo copiada al portapapeles.' : ''}
-        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-xl text-sm font-bold text-white bg-[#25D366] hover:bg-[#1ebe5d] shadow-md shadow-emerald-500/25 transition-all active:scale-95 shrink-0"
+        >
+          <WhatsAppIcon className="w-5 h-5" />
+          <span>Enviar WhatsApp</span>
+        </a>
       </div>
 
       {/* Social and Institutional Connections */}
