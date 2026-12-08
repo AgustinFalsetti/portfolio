@@ -42,7 +42,7 @@ export const Hero: React.FC = () => {
               </h1>
               <p className="text-xl sm:text-2xl font-semibold text-violet-700 dark:text-violet-300 flex items-center gap-2">
                 <Cpu className="w-6 h-6 inline-block shrink-0" aria-hidden="true" />
-                <span>Internet de las Cosas &amp; Sistemas Embebidos</span>
+                <span>Técnico Superior en IoT y Sistemas Embebidos</span>
               </p>
             </motion.div>
 
