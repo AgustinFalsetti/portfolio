@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Sparkles, EyeOff } from 'lucide-react';
 import { getActiveFestiveTheme } from '../data/festiveThemes';
+import { FestiveIcon } from './FestiveIcons';
+import type { FestiveParticleKind } from './FestiveIcons';
 
 interface Particle {
   id: number;
@@ -9,7 +11,7 @@ interface Particle {
   duration: number;
   delay: number;
   opacity: number;
-  symbol: string;
+  kind: FestiveParticleKind;
   color: string;
 }
 
@@ -27,16 +29,17 @@ export const FestiveOverlay: React.FC = () => {
   // Partículas determinísticas para evitar saltos en re-renders
   const particles: Particle[] = useMemo(() => {
     if (!theme) return [];
+    const sizeRange = Math.max(1, theme.maxSize - theme.minSize + 1);
     return Array.from({ length: theme.particleCount }, (_, i) => {
       const seed = (i * 37 + 13) % 100;
       return {
         id: i,
-        left: ((i + 0.5) / theme.particleCount) * 96 + (seed % 4),
-        size: 10 + (seed % 10),
+        left: ((i + 0.5) / theme.particleCount) * 95 + (seed % 4),
+        size: theme.minSize + (seed % sizeRange),
         duration: 11 + (seed % 9),
         delay: -((seed % 15) * 0.9),
-        opacity: 0.28 + ((seed % 4) * 0.1),
-        symbol: theme.symbols[i % theme.symbols.length],
+        opacity: 0.45 + ((seed % 4) * 0.1),
+        kind: theme.particleKinds[i % theme.particleKinds.length],
         color: theme.accentColors[i % theme.accentColors.length],
       };
     });
@@ -48,7 +51,7 @@ export const FestiveOverlay: React.FC = () => {
     <>
       {enabled && (
         <>
-          {/* Guirnalda sutil de luces/colores en el borde superior (no obstruye clics) */}
+          {/* Guirnalda sutil de luces/colores en el borde superior */}
           <div
             aria-hidden="true"
             className="fixed top-16 left-0 right-0 z-40 pointer-events-none overflow-hidden h-5 flex items-center justify-around px-4 no-print"
@@ -69,7 +72,7 @@ export const FestiveOverlay: React.FC = () => {
             })}
           </div>
 
-          {/* Partículas sutiles cayendo (se pausan automáticamente con prefers-reduced-motion) */}
+          {/* Partículas SVG sutiles cayendo */}
           <div
             aria-hidden="true"
             className="fixed inset-0 z-30 pointer-events-none overflow-hidden select-none no-print"
@@ -77,25 +80,23 @@ export const FestiveOverlay: React.FC = () => {
             {particles.map((p) => (
               <span
                 key={p.id}
-                className="festive-particle absolute -top-6"
+                className="festive-particle absolute -top-8 inline-flex items-center justify-center"
                 style={{
                   left: `${p.left}%`,
-                  fontSize: `${p.size}px`,
-                  color: p.color,
                   opacity: p.opacity,
                   animationDuration: `${p.duration}s`,
                   animationDelay: `${p.delay}s`,
-                  textShadow: '0 0 6px rgba(139, 92, 246, 0.35)',
+                  filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15))',
                 }}
               >
-                {p.symbol}
+                <FestiveIcon kind={p.kind} size={p.size} color={p.color} />
               </span>
             ))}
           </div>
         </>
       )}
 
-      {/* Control discreto para activar/desactivar cosméticos (Heurística #3: Control del usuario) */}
+      {/* Control discreto para activar/desactivar cosméticos */}
       <button
         type="button"
         onClick={() => setEnabled((prev) => !prev)}
